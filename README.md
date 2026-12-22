@@ -13,7 +13,7 @@ Entrenador de **SimulaCiencia** para aprender a dibujar estructuras de Lewis y a
 
 ## Enlace para clase
 
-`?tipos=lewis,geo,ang,polar,hib` · `?fam=sen,dob,ion,res,inc,exp,dos` · `?dativo=1` · `?pasos=1` · `?modo=reto|clase|hoja` · Hoja: `&codigo=ABCD&n=16&sec=todo|lewis`.
+`?tipos=lewis,geo,ang,polar,hib` · `?fam=sen,dob,ion,res,inc,exp,dos` · `?dativo=1` · `?pasos=1` · `?modo=reto|clase|hoja` · Hoja: `&codigo=ABCD&n=16&sec=todo|lewis` · `?tema=claro|simulaciencia|contraste|oscuro`.
 
 ## Archivos
 
