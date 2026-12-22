@@ -159,11 +159,14 @@
   function nom(m, k) { return NOMBRE[m.s[k]]; }
   function art(m, k) { return 'el <b>' + m.s[k] + '</b>'; }
   function listaFC(m, fc) {
-    var l = [];
-    fc.forEach(function (x, k) { if (x) l.push((x > 0 ? '+' : '−') + Math.abs(x) + ' en ' + art(m, k)); });
-    var sin = [], visto = {};
-    l.forEach(function (x) { if (!visto[x]) { visto[x] = 1; sin.push(x); } });
-    return sin.join(', ');
+    // «−1 en dos O», «+1 en el S»: agrupa por carga y elemento
+    var g = {}, orden = [];
+    var dup = function (k) { return m.c != null && m.s[k] === m.s[m.c] && m.s.filter(function (y) { return y === m.s[k]; }).length > 1; };
+    fc.forEach(function (x, k) { if (!x) return; var c = x + '|' + m.s[k] + '|' + (k === m.c); if (!g[c]) { g[c] = { x: x, k: k, n: 0 }; orden.push(c); } g[c].n++; });
+    var NUM = ['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+    return orden.map(function (c) { var e = g[c], el = '<b>' + m.s[e.k] + '</b>';
+      var donde = dup(e.k) ? (e.k === m.c ? 'el ' + el + ' central' : (e.n > 1 ? NUM[e.n] + ' ' + el : 'un ' + el) + ' de fuera') : e.n > 1 ? NUM[e.n] + ' ' + el : art(m, e.k);
+      return (e.x > 0 ? '+' : '−') + Math.abs(e.x) + ' en ' + donde; }).join(', ');
   }
   function nombreOrden(o) { return o === 1 ? 'sencillo' : o === 2 ? 'doble' : 'triple'; }
 

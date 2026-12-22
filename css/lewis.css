@@ -76,7 +76,7 @@
 .lw .enlace.toca:hover .zona, .lw .enlace.toca:focus-visible .zona { fill: #dcefff; stroke: #2b78c2; }
 .lw .enlace.toca:focus-visible .zona { stroke-width: 3.5; stroke: #e0a100; }
 .lw .hueco .zona-h { fill: transparent; }
-.lw .hueco .vacio { fill: #fff; stroke: #2b78c2; stroke-width: 2; stroke-dasharray: 4 4; opacity: .75; transition: opacity .15s; }
+.lw .hueco .vacio { fill: #eef6ff; stroke: #2b78c2; stroke-width: 2.2; stroke-dasharray: 5 4; opacity: .95; transition: opacity .15s; }
 .lw .hueco.toca:hover .vacio { opacity: 1; fill: #e3f4ff; }
 .lw .hueco.toca:hover .zona-h, .lw .hueco.toca:focus-visible .zona-h { fill: rgba(43,120,194,.12); }
 .lw .hueco.toca:focus-visible .zona-h { stroke: #e0a100; stroke-width: 3; }
@@ -238,3 +238,13 @@ dialog .cab-tabla { display: flex; justify-content: space-between; align-items: 
 .banda .pista-l { display: block; margin-top: 2px; }
 @media (min-width: 761px) { .mesa:has(.porque:not([hidden])) .mesa-pie { padding-right: 410px; } }
 .porque .pq-enlace { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.suelto .val-e { fill: #13304a; animation: aparece .35s ease-out both; }
+.suelto .val-n rect { fill: #2b78c2; stroke: #fff; stroke-width: 2; }
+.suelto .val-n text { fill: #fff; font-weight: 700; font-size: 16px; }
+@keyframes aparece { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .suelto .val-e { animation: none; } }
+/* simulaciencia.css da estilo a .paso de los otros entrenadores: aquí manda el de los pasos del ejercicio */
+body.theme-light .pasos .paso { background: #d1e1ef; color: var(--paper-muted); }
+body.theme-light .pasos .paso.hecho { background: #c9f1df; color: var(--ok-ink); }
+body.theme-light .pasos .paso.fallo { background: var(--bad-bg); color: var(--bad-ink); }
+body.theme-light .pasos .paso.ahora { background: #154a70; color: #fff; }

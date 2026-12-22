@@ -345,7 +345,7 @@
       return;
     }
     if (t === 'e' || t === 'c') {
-      pie.innerHTML = t === 'e' ? 'Suma los electrones de la <b>última capa</b> de cada átomo' + (m.q ? ' y no olvides la <b>carga</b>' : '') : 'Toca el átomo que va <b>en medio</b>';
+      pie.innerHTML = t === 'e' && ej.verVal ? 'Los puntos son los electrones de la <b>última capa</b> de cada átomo' + (m.q ? '; súmales la <b>carga</b>' : '') : t === 'e' ? 'Suma los electrones de la <b>última capa</b> de cada átomo' + (m.q ? ' y no olvides la <b>carga</b>' : '') : 'Toca el átomo que va <b>en medio</b>';
       pintarAtomos(t === 'c');
       return;
     }
@@ -368,6 +368,14 @@
       g.style.transform = 'translate(' + (x0 + j * paso2) + 'px,' + y + 'px)';
       g.innerHTML = '<circle r="' + R + '" class="bola-s"/><text y="' + (R * .42) + '" text-anchor="middle" font-size="' + (R * (m.s[k].length > 1 ? 1.0 : 1.18)) + '" font-weight="600">' + m.s[k] + '</text>';
       g.dataset.k = k;
+      var pe = paso();
+      if (ej.verVal && pe && pe.t === 'e') {
+        // Electrones de valencia de cada átomo, como puntos (símbolo de Lewis) y su número
+        var nv = MO.VAL[m.s[k]], lados = [[0, -1], [1, 0], [0, 1], [-1, 0]], dr = R * .78, sp = Math.max(4, R * .17), h2 = '';
+        for (var q = 0; q < nv; q++) { var L = lados[q % 4], dos = q >= 4, px = L[0] * dr + (L[1] ? 0 : 0), py = L[1] * dr; var off = nv > 4 && (q % 4) < nv - 4 ? (dos ? sp : -sp) : 0; h2 += '<circle class="val-e" cx="' + (px + (L[0] ? 0 : off)).toFixed(1) + '" cy="' + (py + (L[1] ? 0 : off)).toFixed(1) + '" r="' + Math.max(3, R * .09).toFixed(1) + '"/>'; }
+        h2 += '<g class="val-n"><rect x="-17" y="' + (R + 8) + '" width="34" height="26" rx="13"/><text y="' + (R + 27) + '" text-anchor="middle">' + nv + '</text></g>';
+        g.insertAdjacentHTML('beforeend', h2);
+      }
       if (tocables) {
         g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Poner ' + m.s[k] + ' en el centro');
         var act = function (e) { if (e) e.preventDefault(); elegirCentral(k); };
@@ -407,10 +415,10 @@
   function pintarConstructor() {
     var m = ej.m, p = paso(), d = tam(), est = ej.est, enL = p && p.t === 'l' && !p.st && modo !== 'clase';
     var c = MO.cuentas(m, estAlumno()), estados = null, cuentasV = null;
-    if (enL && modo === 'practicar') { estados = m.s.map(function (x, k) { return MO.estadoAtomo(m, k, c); }); cuentasV = c.cnt; }
+    if (enL && modo === 'practicar') { estados = m.s.map(function (x, k) { var e = MO.estadoAtomo(m, k, c); return e === 'bad' && c.cnt[k] < m.permit[k][0] ? 'falta' : e; }); cuentasV = c.cnt; }
     if (enL && ej.malos) { estados = estados || m.s.map(function () { return ''; }); ej.malos.forEach(function (k) { estados[k] = 'bad'; }); }
     if (!enL) estados = m.s.map(function () { return ej.lewisMal ? '' : 'ok'; });
-    var o = { W: d.W, H: d.H, pad: MOVIL() ? 52 : 64, dy: MOVIL() ? 4 : 6, cuentas: cuentasV, estados: estados, tocable: enL, onEnlace: tocarEnlace, onHueco: tocarHueco, pista: enL ? ej.pista : null, cargas: !enL && cfg.tipos.lewis && esFormaBuena() ? c.fc : null, dativo: cfg.dativo, foco: enL && ej.pista ? [ej.pista.enlace] : null, maxU: 230 };
+    var o = { W: d.W, H: d.H, pad: MOVIL() ? 22 : 64, margen: MOVIL() ? 1.05 + (m.q ? .35 : 0) : undefined, rFac: MOVIL() ? .29 : undefined, dy: MOVIL() ? 4 : 6, cuentas: cuentasV, estados: estados, tocable: enL, onEnlace: tocarEnlace, onHueco: tocarHueco, pista: enL ? ej.pista : null, cargas: !enL && cfg.tipos.lewis && esFormaBuena() ? c.fc : null, dativo: cfg.dativo, foco: enL && ej.pista ? [ej.pista.enlace] : null, maxU: 230 };
     if (porqueAbierto && !MOVIL()) { o.W = d.W - 430; }
     ultimoDib = LW.dibujar($('dib'), m, est, o);
     // Contador de electrones
@@ -513,7 +521,7 @@
       var res = noLoSe ? { r: 'bad', tit: 'Son ' + m.V, linea: m.calc + '\u00a0= <b>' + m.V + '</b>.' } : MO.corregirElectrones(m, $('entrada').value);
       if (!res) { $('entrada').focus(); return; }
       p.st = res.r === 'ok' ? 'hecho' : 'fallo';
-      if (res.r === 'ok') prog.rE++; else { prog.rE = 0; ej.fallo = true; }
+      if (res.r === 'ok') prog.rE++; else { prog.rE = 0; ej.fallo = true; ej.verVal = true; pintarMesa(); }
       guardar();
       $('respuesta').classList.add(res.r); $('entrada').disabled = true;
       banda(res);

@@ -15,7 +15,7 @@
     var margen = o.margen != null ? o.margen : 1.25 + (m.q ? .3 : 0);
     var U = Math.min(o.maxU || 230, (W - 2 * (o.pad || 10)) / (x1 - x0 + margen), (H - 2 * (o.pad || 10)) / (y1 - y0 + margen));
     var cx = W / 2 - (x0 + x1) / 2 * U + (o.dx || 0), cy = H / 2 - (y0 + y1) / 2 * U + (o.dy || 0);
-    var R = Math.max(o.minR || 12, Math.min(o.maxR || 56, U * .25));
+    var R = Math.max(o.minR || 12, Math.min(o.maxR || 56, U * (o.rFac || .25)));
     return { U: U, R: R, xy: m.pos.map(function (p) { return [cx + p[0] * U, cy + p[1] * U]; }), caja: [cx + x0 * U, cy + y0 * U, cx + x1 * U, cy + y1 * U] };
   }
 
@@ -72,7 +72,7 @@
         var gh = el('g', { class: 'hueco' + (lleno ? ' lleno' : '') + (o.tocable ? ' toca' : '') }, g);
         if (o.tocable) {
           el('circle', { cx: cx, cy: cy, r: Math.max(17, R * .36), class: 'zona-h' }, gh);
-          if (!lleno) el('rect', { x: cx - sep * 1.35, y: cy - R * .14, width: sep * 2.7, height: R * .28, rx: R * .14, class: 'vacio', transform: 'rotate(' + (ang + 90).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')' }, gh);
+          if (!lleno) el('rect', { x: cx - sep * 1.6, y: cy - R * .17, width: sep * 3.2, height: R * .34, rx: R * .17, class: 'vacio', transform: 'rotate(' + (ang + 90).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')' }, gh);
           gh.setAttribute('tabindex', '0'); gh.setAttribute('role', 'button');
           gh.setAttribute('aria-label', (lleno ? 'Par libre de ' : 'Hueco para un par en ') + s + '. Toca para ' + (lleno ? 'quitarlo' : 'ponerlo'));
           var act = function (ev) { if (ev) ev.preventDefault(); o.onHueco(k, i); };
@@ -85,16 +85,16 @@
       // Cuenta de electrones del átomo (Practicar)
       if (o.cuentas && o.cuentas[k] != null) {
         var c = o.cuentas[k], pm = m.permit[k], st = estados[k];
-        var t = st === 'bad' && pm.length === 1 && c < pm[0] ? c + '/' + pm[0] : String(c);
+        var t = (st === 'bad' || st === 'falta') && pm.length === 1 && c < pm[0] ? c + '/' + pm[0] : String(c);
         var bw = Math.max(28, 9 + t.length * 9.5), bx = A[0] + R * .74, by = A[1] - R * .9;
         var gc = el('g', { class: 'cuenta' }, g);
-        el('rect', { x: bx - bw / 2, y: by - 14, width: bw, height: 28, rx: 14, fill: st === 'bad' ? '#ff6b6b' : st === 'ok' ? '#2fd39a' : '#5b9bd5', stroke: '#fff', 'stroke-width': 2.5 }, gc);
+        el('rect', { x: bx - bw / 2, y: by - 14, width: bw, height: 28, rx: 14, fill: st === 'bad' ? '#ff6b6b' : st === 'ok' ? '#2fd39a' : st === 'falta' ? '#7f9bb5' : '#5b9bd5', stroke: '#fff', 'stroke-width': 2.5 }, gc);
         txt('text', { x: bx, y: by + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: st === 'ok' ? '#0c5a3f' : '#fff' }, gc, t);
       }
       // Carga formal (soluciones)
       if (o.cargas && o.cargas[k]) {
-        var fcv = o.cargas[k], fx = A[0] - R * .78, fy = A[1] - R * .82, rr = Math.max(9, R * .24);
-        el('circle', { cx: fx, cy: fy, r: rr, fill: '#fff', stroke: fcv > 0 ? '#c0392b' : '#2b78c2', 'stroke-width': 1.6 }, g);
+        var fcv = o.cargas[k], fx = A[0] - R * .92, fy = A[1] - R * .92, rr = Math.max(10, R * .3);
+        el('circle', { cx: fx, cy: fy, r: rr, fill: fcv > 0 ? '#fff1ef' : '#eef6ff', stroke: fcv > 0 ? '#c0392b' : '#2b78c2', 'stroke-width': 2 }, g);
         txt('text', { x: fx, y: fy + rr * .42, 'text-anchor': 'middle', 'font-size': rr * 1.15, 'font-weight': 700, fill: fcv > 0 ? '#c0392b' : '#2b78c2' }, g, (Math.abs(fcv) > 1 ? Math.abs(fcv) : '') + (fcv > 0 ? '+' : '−'));
       }
     });
