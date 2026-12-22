@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenador de Lewis y geometría · Estructuras de Lewis y RPECV</title>
+<meta name="claude:search" content="Entrenador para dibujar estructuras de Lewis por toques (enlaces sencillos, dobles y triples, pares libres) y predecir la geometría molecular por RPECV, el ángulo, la polaridad y la hibridación. Corrige la estructura, acepta todas las formas resonantes y levanta tu dibujo a una molécula 3D que se gira, con los pares libres. Modo reto, modo clase para el proyector y hojas imprimibles con soluciones.">
+<meta name="description" content="Dibuja estructuras de Lewis con toques y mira cómo se levantan en 3D: geometría por RPECV, ángulos, polaridad e hibridación. Corrige paso a paso, acepta la resonancia y explica el porqué. Reto, modo clase y hojas imprimibles. Sin cuentas ni anuncios.">
+<meta name="theme-color" content="#0b2236">
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/entrenador.css">
+<link rel="stylesheet" href="css/simulaciencia.css">
+<link rel="stylesheet" href="css/lewis.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="app/manifiesto-es.webmanifest">
+<link rel="apple-touch-icon" href="app/icono-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="https://simulaciencia.es/simulacion-comun/v1/estadisticas.js" data-sim="entrenador-lewis"></script>
+</head>
+<body>
+<!-- Tema guardado, antes de pintar: Oscuro (Pizarra) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+<script>(function(){var t=null;try{t=localStorage.getItem('entrenador-lewis-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+<header>
+  <a class="marca" href="./" aria-label="Entrenador de Lewis y geometría, inicio">
+    <svg class="icono-sim" width="46" height="46" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#1f5d8c" stroke="#071a2b" stroke-width="2.4"/><path d="M20 17 L10 27 M20 17 L30 27" stroke="#eef7ff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="16" r="6.2" fill="#ff6b6b" stroke="#071a2b" stroke-width="1.6"/><circle cx="10" cy="27.5" r="4" fill="#eef7ff" stroke="#071a2b" stroke-width="1.4"/><circle cx="30" cy="27.5" r="4" fill="#eef7ff" stroke="#071a2b" stroke-width="1.4"/><circle cx="16.6" cy="6.6" r="1.6" fill="#ffd84a"/><circle cx="23.4" cy="6.6" r="1.6" fill="#ffd84a"/></svg>
+    <b class="corta-movil">Entrenador de Lewis y geometría</b><b class="solo-movil">Lewis y geometría</b>
+  </a>
+  <nav class="pestanas" aria-label="Modo">
+    <button type="button" data-m="practicar" class="on" aria-pressed="true">Practicar</button><button type="button" data-m="reto" aria-pressed="false">Reto</button><button type="button" data-m="clase" class="solo-grande" aria-pressed="false">Clase</button><button type="button" data-m="hoja" class="solo-grande" aria-pressed="false">Hoja</button>
+  </nav>
+  <div class="botones-sup">
+    <span class="chip racha-chip" id="racha-chip" title="Aciertos seguidos"><span aria-hidden="true">⚡</span> <span id="racha-chip-n">0</span></span>
+    <button type="button" class="boton-sup" id="btn-enlace" title="Copia un enlace que abre el entrenador tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+    <button type="button" class="boton-sup" id="btn-ayuda" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo funciona" aria-label="Cómo funciona">?</button>
+    <button type="button" class="icono-btn" id="btn-ajustes" aria-label="Ajustes" title="Ajustes">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    <section class="panel-ayuda" id="panel-ayuda" hidden aria-labelledby="ayuda-tit">
+      <div class="cab-ayuda"><h2 id="ayuda-tit">Cómo funciona</h2><button type="button" class="icono-btn" aria-label="Cerrar">✕</button></div>
+      <p>Te da una molécula o un ion. Primero <b>cuentas sus electrones de valencia</b> y <b>eliges el átomo central</b> (estos pasos se retiran cuando los aciertas varias veces seguidas). Luego la <b>dibujas</b>: toca un <b>enlace</b> para hacerlo doble o triple y toca un <b>hueco</b> para poner o quitar un par de electrones.</p>
+      <ul>
+        <li><span class="c-ok"></span><span><b>Verde:</b> correcta. Si hay varias formas resonantes, cualquiera vale.</span></li>
+        <li><span class="c-amb"></span><span><b>Ámbar:</b> casi. Todos los átomos tienen sus electrones, pero deja cargas formales que se pueden evitar.</span></li>
+        <li><span class="c-bad"></span><span><b>Rojo:</b> todavía no. Te dice en qué paso se ha roto y te da una pista; puedes seguir corrigiéndola.</span></li>
+      </ul>
+      <p>Con el Lewis bien, la molécula <b>se levanta en 3D</b>: la giras, ves sus pares libres y contestas su <b>forma</b> (RPECV), el <b>ángulo</b>, si <b>es polar</b> y, si lo enciendes, la <b>hibridación</b>.</p>
+      <p><b>Tu estantería de formas</b> se colorea cuando dominas una molécula de cada forma. <b>Practicar</b> sin prisa · <b>Reto</b> de 10 con cronómetro · <b>Clase</b> para el proyector, por equipos · <b>Hoja</b> imprimible con soluciones.</p>
+      <p class="teclas-ayuda">Teclado: <b>Tab</b> recorre enlaces y huecos, <b>Intro</b> los cambia y, fuera del dibujo, comprueba y pasa al siguiente. En 3D, las <b>flechas</b> giran la molécula.</p>
+    </section>
+  </div>
+</header>
+
+<main class="cuerpo" id="vista">
+  <aside class="lado" aria-label="Qué practicas">
+    <section class="caja no-hoja">
+      <h2 class="h3">Qué practicas</h2>
+      <div id="tipos"></div>
+    </section>
+    <section class="caja solo-hoja" aria-label="Hoja para imprimir">
+      <h2 class="h3">Hoja para imprimir</h2>
+      <div class="ctrl"><span>Moléculas</span><span class="cuenta"><button type="button" id="h-menos" aria-label="Menos moléculas">−</button><b id="h-n">8</b><button type="button" id="h-mas" aria-label="Más moléculas">+</button></span></div>
+      <p class="nota-hoja" id="h-reparto"></p>
+      <button type="button" class="ctrl interr-fila" id="h-ab" role="switch" aria-checked="true"><span>Modelos A y B</span><span class="interr" aria-hidden="true"></span></button>
+      <button type="button" class="ctrl interr-fila" id="h-sol" role="switch" aria-checked="true"><span>Soluciones aparte</span><span class="interr" aria-hidden="true"></span></button>
+    </section>
+    <section class="caja solo-hoja" aria-label="Código de la hoja">
+      <h2 class="h3">Código de la hoja</h2>
+      <div class="semilla"><input id="h-codigo" maxlength="4" spellcheck="false" autocomplete="off" aria-label="Código de la hoja"><button type="button" class="dado" id="h-dado" aria-label="Otra hoja" title="Otra hoja"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></button></div>
+      <p class="nota-hoja">El mismo código da siempre la misma hoja con las familias que tienes marcadas: sirve para reimprimirla. <b>Para un examen, tira el dado:</b> una hoja de práctica ya la ha podido ver tu clase.</p>
+    </section>
+    <section class="caja no-hoja">
+      <h2 class="h3">Tu estantería de formas</h2>
+      <div class="estante" id="estante"></div>
+      <p class="pie-caja">Cada forma se colorea cuando haces bien, dos veces, una molécula que la tiene.</p>
+    </section>
+    <section class="caja">
+      <h2 class="h3">Moléculas que pueden salir</h2>
+      <div id="familias"></div>
+    </section>
+    <section class="caja racha no-hoja" aria-live="polite">
+      <svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M22 2 6 28h12l-4 18 20-28H22l4-16z" fill="#ffd84a" stroke="#071a2b" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <span class="num" id="racha">0</span>
+      <span class="txt">aciertos seguidos<br>Mejor racha: <span id="mejor">0</span></span>
+    </section>
+    <p class="nota-lado no-hoja">Lo que falles volverá a salir dentro de unos ejercicios. Tu progreso se guarda solo en este navegador.</p>
+  </aside>
+
+  <section class="centro" id="centro">
+    <article class="tarjeta" id="tarjeta">
+      <div class="etiquetas"><span class="pildora" id="p-tipo"></span><span class="pildora fam" id="p-fam"></span><span class="pildora reto" id="p-reto" hidden></span><span class="contador" id="contador"></span><div class="pasos" id="pasos"></div></div>
+      <div class="fila-preg">
+        <h1 class="enunciado" id="enunciado" aria-live="polite"></h1>
+        <div class="respuesta" id="respuesta" hidden>
+          <label class="sr" for="entrada">Electrones de valencia</label>
+          <input id="entrada" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Electrones">
+        </div>
+        <button type="button" class="btn osc nose" id="btn-nose" title="Te enseña la solución; cuenta como fallo y volverá a salir">No lo sé</button>
+        <button type="button" class="btn pri" id="btn-principal">Comprobar <span class="tecla-k">↵</span></button>
+      </div>
+      <div class="opciones" id="opciones" role="group" hidden></div>
+      <div class="banda" id="banda" role="status" aria-live="polite"></div>
+    </article>
+    <div class="mesa" id="mesa">
+      <div class="mesa-barra" id="mesa-barra">
+        <span class="cuenta-e" id="cuenta-e"><span class="et-e">Electrones de valencia</span> <b id="ce-n">0 / 0</b><span class="barra" aria-hidden="true"><span id="ce-barra"></span></span><span class="calc" id="ce-calc"></span></span>
+        <span class="der"><button type="button" class="chico-b" id="b-deshacer" aria-label="Deshacer">↶ <span class="t-largo">Deshacer</span></button><button type="button" class="chico-b" id="b-reiniciar">Empezar de nuevo</button></span>
+      </div>
+      <svg class="dib" id="dib" role="group" aria-label="Estructura de Lewis"></svg>
+      <svg class="dib d3" id="d3" tabindex="0" role="img" aria-label="Molécula en 3D. Arrástrala o usa las flechas para girarla" hidden></svg>
+      <div class="papel-mini" id="papel-mini" hidden><svg id="mini" width="250" height="140"></svg><div class="t" id="mini-t"></div></div>
+      <span class="girar" id="girar" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>Arrastra para girarla</span>
+      <div class="v3d-controles" id="v3d" hidden>
+        <span class="seg-par" role="radiogroup" aria-label="Pares libres"><button type="button" class="chico-b on" id="v-pares" role="radio" aria-checked="true">Pares libres</button><button type="button" class="chico-b" id="v-quitar" role="radio" aria-checked="false">Quitar los pares</button></span>
+        <button type="button" class="chico-b" id="v-angulo" aria-pressed="false">Ángulo</button><button type="button" class="chico-b" id="v-dipolos" aria-pressed="false">Dipolos</button>
+      </div>
+      <p class="mesa-pie" id="mesa-pie"></p>
+      <section class="porque" id="porque" hidden aria-label="Por qué"></section>
+    </div>
+    <div class="acciones-m" id="acciones-m"></div>
+    <section class="hoja-vista" id="hoja-vista" hidden>
+      <div class="hoja-barra">
+        <div class="seg" id="h-seg" role="radiogroup" aria-label="Qué se pide"></div>
+        <div class="der"><button type="button" class="btn osc" id="h-enlace">Copiar enlace</button><button type="button" class="btn pri" id="h-imprimir">Imprimir o guardar PDF</button></div>
+      </div>
+      <div class="paginas" id="h-paginas"></div>
+    </section>
+  </section>
+</main>
+
+<!-- ============ CLASE: barra de equipos ============ -->
+<div class="barra-clase" id="barra-clase" hidden>
+  <button type="button" class="reloj" id="c-reloj" aria-label="Cuenta atrás de 60 segundos">
+    <svg width="58" height="58" viewBox="0 0 92 92" aria-hidden="true">
+      <circle cx="46" cy="46" r="38" fill="none" stroke="#0e2b45" stroke-width="10"/>
+      <circle id="c-arco" cx="46" cy="46" r="38" fill="none" stroke="#ffd84a" stroke-width="10" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="0" transform="rotate(-90 46 46)"/>
+      <text id="c-seg" x="46" y="57" text-anchor="middle" font-family="Fredoka" font-size="30" font-weight="600" fill="#fff">60</text>
+    </svg>
+    <span class="t"><b>60 s</b><span id="c-estado">Toca para empezar</span></span>
+  </button>
+  <div class="equipos" id="equipos"></div>
+  <div class="num-equipos" aria-label="Número de equipos">
+    <button type="button" class="mini" id="eq-menos" aria-label="Un equipo menos">−</button><span id="eq-n">4</span><button type="button" class="mini" id="eq-mas" aria-label="Un equipo más">+</button>
+    <button type="button" class="reiniciar" id="c-reiniciar" title="Pone a 0 los puntos de todos los equipos">Puntos a 0</button>
+  </div>
+  <div class="controles-profe"><button type="button" class="btn sec" id="c-destapar">Destapar</button><button type="button" class="btn pri" id="c-siguiente">Siguiente →</button></div>
+</div>
+
+<!-- ============ AJUSTES ============ -->
+<dialog id="ajustes" aria-labelledby="aj-tit">
+  <form method="dialog">
+    <div class="cab-tabla"><b id="aj-tit">Ajustes</b><button class="icono-btn" value="cerrar" aria-label="Cerrar">✕</button></div>
+    <label class="opcion"><input type="checkbox" id="aj-dativo"> <span><b>Mostrar enlaces dativos</b><small>En las soluciones del NH₄⁺ y del H₃O⁺, el enlace que pone los dos electrones de un mismo átomo se dibuja con flecha. Se corrige igual: un enlace dativo es un enlace sencillo.</small></span></label>
+    <label class="opcion"><input type="checkbox" id="aj-pasos"> <span><b>Pedir siempre los electrones y el átomo central</b><small>Sin marcar, esos dos pasos se retiran cuando el alumno los acierta tres veces seguidas.</small></span></label>
+    <div class="opcion bloque">
+      <b>Enlace para tu clase</b>
+      <small>Abre el entrenador con las familias, los tipos de ejercicio y los ajustes que tienes ahora.</small>
+      <div class="fila-enlace"><input id="aj-enlace" readonly aria-label="Enlace"><button type="button" class="btn pri" id="aj-copiar">Copiar</button></div>
+    </div>
+    <div class="opcion bloque">
+      <b>Tu progreso</b>
+      <small>Se guarda solo en este navegador. No hay cuentas ni se envía nada.</small>
+      <div><button type="button" class="btn sec" id="aj-borrar">Borrar mi progreso</button></div>
+    </div>
+    <p class="pie-aj">Geometría por la teoría de repulsión de los pares de electrones de la capa de valencia (RPECV). Ángulos de tablas; electronegatividades de Pauling. Fórmulas según la IUPAC.</p>
+  </form>
+</dialog>
+
+<script src="js/moleculas.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/lewis.js"></script>
+<script src="js/m3d.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hoja.js"></script>
+<script src="js/simulaciencia.js" data-clave="entrenador-lewis"></script>
+<script src="https://simulaciencia.es/simulacion-comun/v1/sello.js" data-contenedor="body" data-esquina="bl"></script>
+</body>
+</html>
