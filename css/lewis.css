@@ -237,3 +237,4 @@ body.theme-contrast .mesa { background: #fff; }
 dialog .cab-tabla { display: flex; justify-content: space-between; align-items: center; font-size: 21px; margin-bottom: 8px; }
 .banda .pista-l { display: block; margin-top: 2px; }
 @media (min-width: 761px) { .mesa:has(.porque:not([hidden])) .mesa-pie { padding-right: 410px; } }
+.porque .pq-enlace { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

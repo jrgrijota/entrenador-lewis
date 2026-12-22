@@ -596,6 +596,8 @@
         }).join('') + '</div>';
       });
       var n = notaFinal(m); if (n) h += '<p class="pq-nota">' + n + '</p>';
+      var hb = { ch4: 'CH4', nh3: 'NH3', h2o: 'H2O', bf3: 'BF3', c2h4: 'C2H4', c2h2: 'C2H2', co2: 'CO2', hcn: 'HCN' }[m.id];
+      if (hb) h += '<p class="pq-nota"><a class="pq-enlace" href="https://simulaciencia.es/simulacion-orbitales/?vista=hib&amp;paso=molecula&amp;mol=' + hb + '&amp;hv=orb&amp;desde=lewis" target="_blank" rel="noopener">Verla con orbitales híbridos ↗</a></p>';
     } else h += '<p class="pq-nota">Cuando la tengas (o con «No lo sé»), aquí verás la solución.</p>';
     pq.innerHTML = h; pq.hidden = false; porqueAbierto = true;
     $('pq-x').onclick = cerrarPorque;
